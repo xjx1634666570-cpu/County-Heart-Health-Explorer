@@ -186,6 +186,6 @@ Future work could integrate socioeconomic and healthcare accessibility measures,
 - [scikit-learn documentation](https://scikit-learn.org/stable/).
 
 
-ChatGPT (GPT-6.2) assisted substantially with project design, Python implementation, debugging and report drafting. 
+ChatGPT (GPT-6.2) assisted substantially with project design, Python implementation, debugging. 
 
 **Educational use only.** This application is designed for county-level public health data exploration, not clinical decision-making.
