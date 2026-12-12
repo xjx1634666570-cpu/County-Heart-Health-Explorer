@@ -149,8 +149,7 @@ Including the CSV at the exact path above enables users to open the deployed das
 | `data/places_2025.csv` | Official selected data snapshot (required for offline use) |
 | `outputs/` | Generated analysis tables and metrics |
 | `evidence/` | Local execution screenshots, if included |
-| `AI_DISCLOSURE.md` | AI assistance, verification and personal contribution documentation |
-| `test_analysis.py` | Synthetic smoke tests for the analysis functions |
+
 
 To reproduce the analysis, run:
 
