@@ -185,9 +185,7 @@ Future work could integrate socioeconomic and healthcare accessibility measures,
 - CDC. [PLACES: County Data, 2025 Release](https://data.cdc.gov/d/swc5-untb).
 - CDC. [PLACES Methodology](https://www.cdc.gov/places/methodology/index.html).
 - [scikit-learn documentation](https://scikit-learn.org/stable/).
-- [pandas documentation](https://pandas.pydata.org/docs/).
-- [Streamlit documentation](https://docs.streamlit.io/).
-- [Plotly Python documentation](https://plotly.com/python/).
+
 
 ChatGPT was used to assist with project code development, debugging, documentation and report preparation. The project includes actual locally executed results. The separate AI disclosure should document the tool/version, representative prompts, verification performed and the author's actual personal analytical contributions.
 
