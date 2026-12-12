@@ -72,25 +72,11 @@ These coefficients are from ordinary linear regression, not the selected ridge m
 ### 6. Failure cases and geographic variation
 Butte County, Idaho, had the largest displayed holdout absolute error: CDC CHD estimate 7.1%, predicted 6.262%, residual +0.838 pp. Madison County, Idaho, and Luna County, New Mexico, also had large positive residuals (0.8342 and 0.7798 pp respectively). New Mexico and Idaho had state MAEs of 0.373 and 0.371 pp, while Louisiana had MAE 0.099 pp. The positive mean residuals in Idaho, New Mexico and Washington indicate underprediction in these held-out regions. Geographic and socioeconomic differences are possible explanations, not tested conclusions. Residual plots and geographic error tables are provided by the application. Additional repeated geographic splits would help evaluate the stability of these observations.
 
-### 7. PCA and county profiles
-PC1 explained 80.92% and PC2 explained 7.92% of standardized predictor variance (88.83% combined, calculated before rounding). PC1 weights were positive and similar across all five indicators (0.427–0.465), suggesting a shared health-burden dimension. The highest displayed silhouette score was approximately 0.43 for k = 2, suggesting a useful but imperfect descriptive division, not two medically validated classes.
 
-| Indicator | Cluster 1 | Cluster 2 |
-|---|---:|---:|
-| Counties | 1,831 | 1,125 |
-| CHD (%) | 5.50 | 6.75 |
-| Obesity (%) | 35.43 | 41.21 |
-| Smoking (%) | 14.47 | 19.39 |
-| Diabetes (%) | 9.80 | 13.39 |
-| High blood pressure (%) | 30.76 | 38.06 |
-| Physical inactivity (%) | 23.86 | 32.16 |
-
-Cluster 2 had higher means for all five predictors and CHD prevalence about 1.25 pp higher than Cluster 1. Since CHD was not used for clustering, this comparison supplies a descriptive outcome contrast. It is not an independent validation sample, and the visible overlap between profiles indicates a continuum of health burden rather than a strict clinical boundary.
-
-### 8. Streamlit product and use case
+### 7. Streamlit product and use case
 The app includes data quality, EDA and county comparison, geographic model validation, risk profiles, and county lookup. For example, Autauga County, Alabama, has an age-adjusted CHD estimate of 5.60% (CDC 95% interval 4.9–6.4%). Its high blood pressure prevalence is 38.2% versus the all-county median of 32.8%, a difference of 5.4 pp. This comparison can guide further investigation, not prove the cause of the county's disease burden. The CDC interval is not a regression prediction interval. State filters change descriptive views; model training and validation use the complete analysis dataset. Data, held-out predictions and cluster assignments can be exported.
 
-### 9. Limitations and conclusion
+### 8. Limitations and conclusion
 All six measures are model-based, same-year county estimates and may share estimation inputs. High predictive performance can partly reflect shared modeling structure and geographic correlation, rather than independent clinical prediction. State holdout helps evaluate geographic generalization but does not establish future-year performance. County-level findings cannot be transferred to individual risk; omitted socioeconomic factors, healthcare access, measurement uncertainty and geographic dependence remain. Equal county weighting limits national population interpretation. Clustering depends on chosen variables and scaling; its silhouette criterion does not establish clinical categories. The project does not provide calibrated predictive uncertainty for the regression model.
 
 Overall, regression substantially improved on the mean baseline, smoking was the strongest marginal and held-out predictive indicator, and the clustering exposed a contrasting county health profile. The app enables public health analysts to investigate these patterns and inspect geographic failure cases. The results support exploratory comparison rather than causal or diagnostic decisions.
