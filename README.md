@@ -187,6 +187,7 @@ Future work could integrate socioeconomic and healthcare accessibility measures,
 - [scikit-learn documentation](https://scikit-learn.org/stable/).
 
 
-ChatGPT was used to assist with project code development, debugging, documentation and report preparation. The project includes actual locally executed results. The separate AI disclosure should document the tool/version, representative prompts, verification performed and the author's actual personal analytical contributions.
+ChatGPT (GPT-6.2) assisted substantially with project design, Python implementation, debugging, 
+documentation, and report drafting. 
 
 **Educational use only.** This application is designed for county-level public health data exploration, not clinical decision-making.
