@@ -46,4 +46,4 @@ CDC PLACES values are model-based estimates. County-level associations do not es
 
 ## AI Disclosure
 
-ChatGPT (GPT-6.2) assisted with implementation, debugging, and writing. See `AI_DISCLOSURE.md` for details.
+ChatGPT (GPT-6.2) assisted with implementation and debugging.
