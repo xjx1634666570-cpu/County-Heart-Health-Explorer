@@ -1,0 +1,5 @@
+Model,Training CV MAE (pp),MAE (pp),RMSE (pp),R2
+Mean baseline,0.635082,0.709556,0.902317,-0.006226
+Linear regression,0.181438,0.191175,0.246407,0.924962
+Ridge regression,0.181183,0.191067,0.24665,0.924814
+Random forest,0.199768,0.218456,0.272874,0.907976

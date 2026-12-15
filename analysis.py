@@ -12,11 +12,8 @@ from sklearn.dummy import DummyRegressor
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import GroupShuffleSplit, GroupKFold, GridSearchCV, cross_validate
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score, silhouette_score
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.inspection import permutation_importance
-from sklearn.decomposition import PCA
-from sklearn.cluster import KMeans
-from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data' / 'places_2025.csv'
@@ -156,35 +153,16 @@ def fit_models(d, seed=SEED):
     coef=pd.Series(fitted['Linear regression'][-1].coef_, index=FEATURES,name='CHD pp per 1 training SD')
     return {'scores':scores,'predictions':predictions,'selected':chosen,'importance':importance,'coefficients':coef,'train_states':sorted(gtr.unique()),'test_states':sorted(g.iloc[te].unique()),'train_n':len(tr),'test_n':len(te),'tuning':tuning}
 
-def cluster_counties(d, seed=SEED):
-    """Exploratory clustering on predictors only; CHD used for external description."""
-    if len(d)<12: raise ValueError('Insufficient counties for clustering.')
-    X=make_pipeline(SimpleImputer(strategy='median'),StandardScaler()).fit_transform(d[FEATURES])
-    pca=PCA(n_components=2); pcs=pca.fit_transform(X)
-    rows=[]; models={}
-    with threadpool_limits(limits=1):
-        for k in range(2,min(7,len(d)-1)):
-            model=KMeans(n_clusters=k,n_init=20,random_state=seed).fit(X)
-            if len(set(model.labels_))<2: continue
-            score=silhouette_score(X,model.labels_,sample_size=min(2000,len(d)),random_state=seed)
-            rows.append({'k':k,'Silhouette':score}); models[k]=model
-    quality=pd.DataFrame(rows)
-    if quality.empty: raise ValueError('No distinct clusters found.')
-    k=int(quality.loc[quality.Silhouette.idxmax(),'k']); labels=models[k].labels_
-    out=d.copy(); out['PC1']=pcs[:,0]; out['PC2']=pcs[:,1]; out['Cluster']=(labels+1).astype(str)
-    profile=out.groupby('Cluster')[[TARGET]+FEATURES].mean(); profile.insert(0,'Counties',out.groupby('Cluster').size())
-    return {'counties':out,'quality':quality,'k':k,'profile':profile,'variance':pca.explained_variance_ratio_,'loadings':pd.DataFrame(pca.components_.T,index=FEATURES,columns=['PC1','PC2'])}
-
-def export_results(d, info, model, cluster, output=ROOT/'outputs'):
+def export_results(d, info, model, output=ROOT/'outputs'):
     import json
     output=Path(output); output.mkdir(exist_ok=True,parents=True)
-    for name,table in {'county_clean':d,'model_metrics':model['scores'],'heldout_predictions':model['predictions'],'permutation_importance':model['importance'],'linear_coefficients':model['coefficients'],'cluster_profiles':cluster['profile'],'cluster_selection':cluster['quality'],'pca_loadings':cluster['loadings'],'correlation':d[[TARGET]+FEATURES].corr(),'worst_errors':model['predictions'].nlargest(10,'Absolute error')}.items():
+    for name,table in {'county_clean':d,'model_metrics':model['scores'],'heldout_predictions':model['predictions'],'permutation_importance':model['importance'],'linear_coefficients':model['coefficients'],'correlation':d[[TARGET]+FEATURES].corr(),'worst_errors':model['predictions'].nlargest(10,'Absolute error')}.items():
         table.to_csv(output/f'{name}.csv')
-    summary={'data_quality':info,'selected_model':model['selected'],'train_counties':model['train_n'],'test_counties':model['test_n'],'train_states':model['train_states'],'test_states':model['test_states'],'tuning':model['tuning'],'PCA_variance':cluster['variance'].tolist(),'cluster_k':cluster['k']}
+    summary={'data_quality':info,'selected_model':model['selected'],'train_counties':model['train_n'],'test_counties':model['test_n'],'train_states':model['train_states'],'test_states':model['test_states'],'tuning':model['tuning']}
     (output/'summary.json').write_text(json.dumps(summary,indent=2,default=str),encoding='utf-8')
     return summary
 
 if __name__=='__main__':
     if not DATA.exists(): download_data()
-    d,info=prepare(read_data()); m=fit_models(d); c=cluster_counties(d)
-    print(export_results(d,info,m,c)); print(m['scores']); print(c['profile'])
+    d,info=prepare(read_data()); m=fit_models(d)
+    print(export_results(d,info,m)); print(m['scores'])
