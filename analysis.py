@@ -1,4 +1,3 @@
-"""Shared, reproducible county analysis. No Streamlit dependency."""
 from pathlib import Path
 from io import BytesIO
 import hashlib
