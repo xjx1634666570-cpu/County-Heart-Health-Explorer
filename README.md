@@ -38,7 +38,7 @@ For reproducibility, run `python prepare_submission.py` to execute and save `ana
 
 ## Streamlit Community Cloud
 
-Upload the contents of this folder to your repository. Set the main file to `app.py` (Python 3.11 recommended). Include the original `data/places_2025.csv` for a self-contained deployment. If it is absent, the app attempts to download the selected CDC data automatically; manual upload is an optional fallback. The archive does not include the original CSV or executed notebook.
+Upload the contents of this folder to your repository. Set the main file to `app.py` (Python 3.11 recommended). Include the original `data/places_2025.csv` for a self-contained deployment. If it is absent, the app attempts to download the selected CDC data automatically; manual upload is an optional fallback. The archive does not include executed notebook.
 
 ## Limitations
 
